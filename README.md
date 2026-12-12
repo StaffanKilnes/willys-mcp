@@ -1,6 +1,6 @@
 # willys-mcp (Pi deployment fork)
 
-A remote MCP server for [Willys](https://www.willys.se) (Swedish grocery), served like the other Pi MCPs (oura/ynab): OAuth + bearer over HTTPS, supervised by PM2 (the `mcp-supervision` ecosystem, app `mcp-willys`), behind a Cloudflare Tunnel. Fork of `jimmystridh/willys-mcp`, adapted for headless deployment.
+A remote MCP server for [Willys](https://www.willys.se) (Swedish grocery), served like the other Pi MCPs (oura/ynab): OAuth + bearer over HTTPS, supervised by PM2 (the `infra` repo's ecosystem, app `mcp-willys`), behind a Cloudflare Tunnel. Fork of `jimmystridh/willys-mcp`, adapted for headless deployment.
 
 **Live:** `https://willys.kilnes.com/mcp/` (Claude.ai connector). Internal: `127.0.0.1:8426`.
 
@@ -26,9 +26,9 @@ The Python shim (`shim/`) terminates auth and proxies, via FastMCP over stdio, t
 ## Deploy
 
 ```bash
-ssh staffan@<pi> 'cd ~/tools/mcp/willys && git pull --ff-only && pm2 restart mcp-willys'
+ssh staffan@<pi> 'cd ~/tools/infra/willys && git pull --ff-only && pm2 restart mcp-willys'
 ```
-Restart respawns the shim + backend (picks up new TS). Avoid cron windows (04:00–07:00, Sun 17:00–19:00 CEST). PM2 app: `mcp-willys` in `~/tools/mcp/ecosystem.config.cjs`. Secrets in `~/tools/mcp/.env` (`WILLYS_*`).
+Restart respawns the shim + backend (picks up new TS). Avoid cron windows (04:00–07:00, Sun 17:00–19:00 CEST). PM2 app: `mcp-willys` in `~/tools/infra/ecosystem.config.cjs`. Secrets in `~/tools/infra/.env` (`WILLYS_*`).
 
 ## Known limitations
 
