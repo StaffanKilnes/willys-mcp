@@ -6,6 +6,9 @@
  * Provides access to Willys grocery operations.
  */
 
+// First, so nothing can log to stdout while the other modules load.
+import "./lib/quiet-stdout";
+
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
