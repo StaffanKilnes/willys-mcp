@@ -1,4 +1,16 @@
-import puppeteer, { type Browser, type Page } from "puppeteer";
+import type { Browser, Page } from "puppeteer";
+
+// puppeteer 26 ships as ESM only. This file runs as CommonJS under tsx, where
+// a static `import puppeteer from "puppeteer"` becomes require(), and tsx then
+// transpiles puppeteer's own code with esbuild's keepNames. That wraps
+// puppeteer's internal functions in a `__name()` helper which doesn't exist in
+// the browser, so the functions puppeteer sends into the page fail
+// (ElementHandle.click throws "__name is not defined"). A dynamic import()
+// loads puppeteer as native ESM, untouched.
+async function loadPuppeteer() {
+  const { default: puppeteer } = await import("puppeteer");
+  return puppeteer;
+}
 
 export interface WillysSessionCookies {
   [key: string]: string;
@@ -12,6 +24,7 @@ export async function loginWithPuppeteer(
   let page: Page | null = null;
 
   try {
+    const puppeteer = await loadPuppeteer();
     browser = await puppeteer.launch({
       headless: true,
       executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
